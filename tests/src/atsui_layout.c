@@ -120,6 +120,14 @@ int main(void)
 	expect("ATSUSetTextPointerLocation", ATSUSetTextPointerLocation(empty, text, 0, kLength, kLength) == noErr);
 	ATSUGetTextLocation(empty, &where, NULL, &offset, &length, &total);
 	expect("the text of a layout", where == text && length == kLength);
+	// The constants for the beginning and the end of the text stand for an offset and a length
+	offset = length = 99;
+	expect("kATSUFromTextBeginning and kATSUToTextEnd", ATSUSetTextPointerLocation(empty, text, kATSUFromTextBeginning, kATSUToTextEnd, kLength) == noErr
+			&& ATSUGetTextLocation(empty, &where, NULL, &offset, &length, &total) == noErr && where == text && offset == 0 && length == kLength && total == kLength);
+	ATSUTextLayout whole = NULL;
+	expect("and when creating a layout", ATSUCreateTextLayoutWithTextPtr(text, kATSUFromTextBeginning, kATSUToTextEnd, kLength, 1, (UniCharCount[]) {kATSUToTextEnd}, (ATSUStyle[]) {a}, &whole) == noErr
+			&& ATSUGetTextLocation(whole, &where, NULL, &offset, &length, &total) == noErr && offset == 0 && length == kLength);
+	ATSUDisposeTextLayout(whole);
 	expect("ATSUSetTransientFontMatching", ATSUSetTransientFontMatching(empty, true) == noErr);
 
 	// Soft line breaks

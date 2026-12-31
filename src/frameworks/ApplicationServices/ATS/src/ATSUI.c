@@ -772,6 +772,8 @@ OSStatus ATSUCreateTextLayoutWithTextPtr(ConstUniCharArrayPtr iText, UniCharArra
 	if (!oTextLayout)
 		return paramErr;
 	*oTextLayout = NULL;
+	if (iTextOffset == kATSUFromTextBeginning)
+		iTextOffset = 0;
 	if (iTextLength == kATSUToTextEnd)
 		iTextLength = iTextTotalLength - iTextOffset;
 	if (iTextOffset > iTextTotalLength || iTextLength > iTextTotalLength - iTextOffset)
@@ -896,6 +898,8 @@ OSStatus ATSUSetTextPointerLocation(ATSUTextLayout iTextLayout, ConstUniCharArra
 	struct OpaqueATSUTextLayout *l = layoutOf(iTextLayout);
 	if (!l)
 		return kATSUInvalidTextLayoutErr;
+	if (iTextOffset == kATSUFromTextBeginning)
+		iTextOffset = 0;
 	if (iTextLength == kATSUToTextEnd)
 		iTextLength = iTextTotalLength - iTextOffset;
 	if (iTextOffset > iTextTotalLength || iTextLength > iTextTotalLength - iTextOffset)
