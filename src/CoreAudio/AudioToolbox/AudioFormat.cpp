@@ -135,6 +135,7 @@ OSStatus AudioFormatGetPropertyInfo( AudioFormatPropertyID inPropertyID,
 			*outPropertyDataSize = sizeof(AudioStreamBasicDescription);
 			return noErr;
 		case kAudioFormatProperty_FormatIsVBR:
+		case kAudioFormatProperty_FormatIsExternallyFramed:
 		case kAudioFormatProperty_NumberOfChannelsForLayout:
 			*outPropertyDataSize = sizeof(UInt32);
 			return noErr;
@@ -168,6 +169,8 @@ OSStatus AudioFormatGetProperty( AudioFormatPropertyID inPropertyID,
 				return kAudioFormatBadPropertySizeError;
 			return fillFormatInfo(static_cast<AudioStreamBasicDescription*>(outPropertyData));
 		}
+		// A format needs packet descriptions if its packets differ in size
+		case kAudioFormatProperty_FormatIsExternallyFramed:
 		case kAudioFormatProperty_FormatIsVBR:
 		{
 			if (inSpecifierSize < sizeof(AudioStreamBasicDescription) || *ioPropertyDataSize < sizeof(UInt32) || !outPropertyData)

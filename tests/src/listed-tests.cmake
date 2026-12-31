@@ -109,6 +109,7 @@ darling_listed_test(audiofile_junk_stderr tests/src/audiofile_junk_stderr.c ARCH
 darling_listed_test(audiofile_open_errors tests/src/audiofile_open_errors.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audiofile_type_tables tests/src/audiofile_type_tables.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audiofile_types_for_strings tests/src/audiofile_types_for_strings.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
+darling_listed_test(audioformat_externally_framed tests/src/audioformat_externally_framed.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audioqueue_input tests/src/audioqueue_input.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreAudio CoreFoundation)
 darling_listed_test(audioqueue_processing_tap tests/src/audioqueue_processing_tap.c ARCHS x86_64 i386 LIBRARIES AudioToolbox)
 darling_listed_test(audioqueue_properties tests/src/audioqueue_properties.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreAudio)
