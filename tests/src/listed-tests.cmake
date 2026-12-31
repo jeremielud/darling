@@ -104,6 +104,7 @@ darling_listed_test(audio_private_classes tests/src/audio_private_classes.m ARC 
 darling_listed_test(audiocodec_dispatch tests/src/audiocodec_dispatch.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audiocomponent_version_order tests/src/audiocomponent_version_order.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audioconverter_aac_no_cookie tests/src/audioconverter_aac_no_cookie.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
+darling_listed_test(audioconverter_output_packet_size tests/src/audioconverter_output_packet_size.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audioconverter_pcm tests/src/audioconverter_pcm.c ARCHS x86_64 i386 LIBRARIES AudioToolbox)
 darling_listed_test(audiofile_junk_stderr tests/src/audiofile_junk_stderr.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)
 darling_listed_test(audiofile_open_errors tests/src/audiofile_open_errors.c ARCHS x86_64 i386 LIBRARIES AudioToolbox CoreFoundation)

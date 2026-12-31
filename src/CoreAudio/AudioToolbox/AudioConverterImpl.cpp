@@ -612,6 +612,13 @@ OSStatus AudioConverter::getProperty(AudioConverterPropertyID inPropertyID, UInt
 				return kAudioConverterErr_PropertyNotSupported;
 			return getPropertyT(ioPropertyDataSize, &m_inputPacketBytes, outPropertyData);
 		}
+		case kAudioConverterPropertyMaximumOutputPacketSize:
+		{
+			// All packets have the same size, as in linear PCM. The largest one of the other formats isn't known here.
+			if (!m_destinationFormat.mBytesPerPacket)
+				return kAudioConverterErr_PropertyNotSupported;
+			return getPropertyT(ioPropertyDataSize, &m_destinationFormat.mBytesPerPacket, outPropertyData);
+		}
 		default:
 		{
 			STUB();
