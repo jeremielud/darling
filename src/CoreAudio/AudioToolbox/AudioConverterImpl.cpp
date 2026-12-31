@@ -37,6 +37,10 @@ extern "C" {
 
 static constexpr int ENCODER_FRAME_SAMPLES = 1024;
 
+// FFmpeg is a library of the host, so the errno values in its error codes are the ones of Linux, where EAGAIN is 11.
+// AVERROR(EAGAIN) in this file would be made of the macOS value, 35.
+static constexpr int HOST_AVERROR_EAGAIN = AVERROR(11);
+
 // http://blinkingblip.wordpress.com/
 
 static void throwFFMPEGError(int errnum, const char* function)
@@ -909,7 +913,7 @@ OSStatus AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc
 		err = avcodec_send_packet(m_decoder, &m_avpkt);
 
 		if (err < 0) {
-			if (err == AVERROR(EAGAIN)) {
+			if (err == HOST_AVERROR_EAGAIN) {
 				// we need to consume frames before sending more packets
 				err = 0;
 			}
@@ -926,7 +930,7 @@ OSStatus AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc
 
 		if (err < 0) {
 			gotFrame = false;
-			if (err == AVERROR(EAGAIN)) {
+			if (err == HOST_AVERROR_EAGAIN) {
 				// we need to send more packets before consuming a frame
 				err = 0;
 			}
@@ -1071,7 +1075,7 @@ bool AudioConverter::feedEncoder()
 			err = avcodec_send_frame(m_encoder, m_audioFrame);
 
 			if (err < 0) {
-				if (err == AVERROR(EAGAIN)) {
+				if (err == HOST_AVERROR_EAGAIN) {
 					// we need to consume more packets before sending
 					// TODO: handle this case properly.
 					//       for now, we just proceed to throw an error to avoid dropping a frame
@@ -1085,7 +1089,7 @@ bool AudioConverter::feedEncoder()
 
 			if (err < 0) {
 				gotFrame = false;
-				if (err == AVERROR(EAGAIN)) {
+				if (err == HOST_AVERROR_EAGAIN) {
 					// we need to send more frames before consuming a packet
 					err = 0;
 				}
