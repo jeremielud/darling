@@ -432,6 +432,7 @@ darling_listed_test(file_manager_forks tests/src/file_manager_forks.c ARCHS x86_
 darling_listed_test(file_manager_hfs tests/src/file_manager_hfs.c ARCHS i386 LIBRARIES CoreServices OPTIONS -fpascal-strings)
 darling_listed_test(file_manager_iterators tests/src/file_manager_iterators.c ARCHS x86_64 i386 LIBRARIES CoreServices)
 darling_listed_test(file_manager_long_names tests/src/file_manager_long_names.c ARCHS x86_64 i386 LIBRARIES CoreServices)
+darling_listed_test(file_manager_many_forks tests/src/file_manager_many_forks.c ARCHS x86_64 i386 LIBRARIES CoreServices)
 darling_listed_test(file_manager_node_ids tests/src/file_manager_node_ids.c ARCHS x86_64 i386 LIBRARIES CoreServices)
 darling_listed_test(file_manager_open_directory tests/src/file_manager_open_directory.c ARCHS i386 LIBRARIES Carbon)
 darling_listed_test(file_manager_open_iterator tests/src/file_manager_open_iterator.c ARCHS x86_64 i386 LIBRARIES CoreServices)
