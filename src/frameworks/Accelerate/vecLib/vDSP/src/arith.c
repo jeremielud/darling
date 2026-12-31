@@ -951,3 +951,87 @@ void NAME(const T* A, vDSP_Stride IA, const T* B, vDSP_Stride IB, const T* C, vD
 
 DEFINE_VECTOR_POINT_DISTANCE(vDSP_vpythg, float, sqrtf)
 DEFINE_VECTOR_POINT_DISTANCE(vDSP_vpythgD, double, sqrt)
+
+// D = (A + B) * c
+#define DEFINE_ADD_SCALAR_MULTIPLY(NAME, T) \
+void NAME(const T* __A, vDSP_Stride __IA, const T* __B, vDSP_Stride __IB, const T* __C, T* __D, vDSP_Stride __ID, vDSP_Length __N) \
+{ \
+	if (__N == 0) \
+		return; \
+	const T scalar = *__C; \
+	for (vDSP_Length n = 0; n < __N; n++) \
+		__D[(long) n * __ID] = (__A[(long) n * __IA] + __B[(long) n * __IB]) * scalar; \
+}
+
+DEFINE_ADD_SCALAR_MULTIPLY(vDSP_vasm, float)
+DEFINE_ADD_SCALAR_MULTIPLY(vDSP_vasmD, double)
+
+// D = A * b + c
+#define DEFINE_SCALAR_MULTIPLY_SCALAR_ADD(NAME, T) \
+void NAME(const T* __A, vDSP_Stride __IA, const T* __B, const T* __C, T* __D, vDSP_Stride __ID, vDSP_Length __N) \
+{ \
+	if (__N == 0) \
+		return; \
+	const T factor = *__B, term = *__C; \
+	for (vDSP_Length n = 0; n < __N; n++) \
+		__D[(long) n * __ID] = __A[(long) n * __IA] * factor + term; \
+}
+
+DEFINE_SCALAR_MULTIPLY_SCALAR_ADD(vDSP_vsmsa, float)
+DEFINE_SCALAR_MULTIPLY_SCALAR_ADD(vDSP_vsmsaD, double)
+
+// The larger magnitude of each pair
+#define DEFINE_MAXIMUM_MAGNITUDE(NAME, T, ABS) \
+void NAME(const T* __A, vDSP_Stride __IA, const T* __B, vDSP_Stride __IB, T* __C, vDSP_Stride __IC, vDSP_Length __N) \
+{ \
+	for (vDSP_Length n = 0; n < __N; n++) \
+	{ \
+		const T a = ABS(__A[(long) n * __IA]), b = ABS(__B[(long) n * __IB]); \
+		__C[(long) n * __IC] = a > b ? a : b; \
+	} \
+}
+
+DEFINE_MAXIMUM_MAGNITUDE(vDSP_vmaxmg, float, fabsf)
+DEFINE_MAXIMUM_MAGNITUDE(vDSP_vmaxmgD, double, fabs)
+
+// Pairs (x, y) to (distance, angle) and back; the strides count scalars, not pairs. Works in place.
+#define DEFINE_COORDINATE_CONVERSIONS(POLAR, RECT, T, SQRT, ATAN2, COS, SIN) \
+void POLAR(const T* __A, vDSP_Stride __IA, T* __C, vDSP_Stride __IC, vDSP_Length __N) \
+{ \
+	for (vDSP_Length n = 0; n < __N; n++) \
+	{ \
+		const T x = __A[(long) n * __IA], y = __A[(long) n * __IA + 1]; \
+		__C[(long) n * __IC] = SQRT(x * x + y * y); \
+		__C[(long) n * __IC + 1] = ATAN2(y, x); \
+	} \
+} \
+void RECT(const T* __A, vDSP_Stride __IA, T* __C, vDSP_Stride __IC, vDSP_Length __N) \
+{ \
+	for (vDSP_Length n = 0; n < __N; n++) \
+	{ \
+		const T distance = __A[(long) n * __IA], angle = __A[(long) n * __IA + 1]; \
+		__C[(long) n * __IC] = distance * COS(angle); \
+		__C[(long) n * __IC + 1] = distance * SIN(angle); \
+	} \
+}
+
+DEFINE_COORDINATE_CONVERSIONS(vDSP_polar, vDSP_rect, float, sqrtf, atan2f, cosf, sinf)
+DEFINE_COORDINATE_CONVERSIONS(vDSP_polarD, vDSP_rectD, double, sqrt, atan2, cos, sin)
+
+// D = conj(A) * B + C
+#define DEFINE_CONJUGATE_MULTIPLY_ADD(NAME, T, COMPLEX) \
+void NAME(const COMPLEX* __A, vDSP_Stride __IA, const COMPLEX* __B, vDSP_Stride __IB, const COMPLEX* __C, vDSP_Stride __IC, \
+          const COMPLEX* __D, vDSP_Stride __ID, vDSP_Length __N) \
+{ \
+	for (vDSP_Length n = 0; n < __N; n++) \
+	{ \
+		const T ar = __A->realp[(long) n * __IA], ai = __A->imagp[(long) n * __IA]; \
+		const T br = __B->realp[(long) n * __IB], bi = __B->imagp[(long) n * __IB]; \
+		const T cr = __C->realp[(long) n * __IC], ci = __C->imagp[(long) n * __IC]; \
+		__D->realp[(long) n * __ID] = ar * br + ai * bi + cr; \
+		__D->imagp[(long) n * __ID] = ar * bi - ai * br + ci; \
+	} \
+}
+
+DEFINE_CONJUGATE_MULTIPLY_ADD(vDSP_zvcma, float, DSPSplitComplex)
+DEFINE_CONJUGATE_MULTIPLY_ADD(vDSP_zvcmaD, double, DSPDoubleSplitComplex)

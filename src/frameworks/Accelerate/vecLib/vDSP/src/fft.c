@@ -862,6 +862,28 @@ void vDSP_fft_zrip(FFTSetup __Setup, const DSPSplitComplex* __C, vDSP_Stride __I
 	}
 }
 
+// The transform of vDSP_fft_zrip, on a copy: the input is left alone.
+void vDSP_fft_zrop(FFTSetup __Setup, const DSPSplitComplex* __A, vDSP_Stride __IA, const DSPSplitComplex* __C, vDSP_Stride __IC, vDSP_Length __Log2N, FFTDirection __Direction)
+{
+	if (!__Setup || !__A || !__C || __Log2N == 0 || __Log2N > __Setup->log2n)
+		return;
+
+	const size_t half = (size_t) 1 << (__Log2N - 1);
+
+	for (size_t i = 0; i < half; i++)
+	{
+		__C->realp[(long) i * __IC] = __A->realp[(long) i * __IA];
+		__C->imagp[(long) i * __IC] = __A->imagp[(long) i * __IA];
+	}
+	vDSP_fft_zrip(__Setup, __C, __IC, __Log2N, __Direction);
+}
+
+// The buffer only speeds the transform up; the result is the same without it.
+void vDSP_fft_zropt(FFTSetup __Setup, const DSPSplitComplex* __A, vDSP_Stride __IA, const DSPSplitComplex* __C, vDSP_Stride __IC, const DSPSplitComplex* __Buffer, vDSP_Length __Log2N, FFTDirection __Direction)
+{
+	vDSP_fft_zrop(__Setup, __A, __IA, __C, __IC, __Log2N, __Direction);
+}
+
 /* Validate Apple-supported DFT length: N = f * 2^n with f in {1, 3, 5, 15}. */
 static int dft_decompose_length(vDSP_Length N, vDSP_Length* out_f, unsigned int* out_log2p)
 {

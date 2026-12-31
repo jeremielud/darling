@@ -383,11 +383,10 @@ void* fft_zriptD(void)
 	return NULL;
 }
 
-/*  vDSP_fft_zrop - the vDSP_fft_zrop is still a stub.  Stub, like its counterpart; forward to it once implemented. */
-void* fft_zrop(void)
+/**  32-bit-era name of vDSP_fft_zrop(); see Apple's vecLib/vDSP_translate.h. */
+void fft_zrop(FFTSetup __Setup, const DSPSplitComplex *__A, vDSP_Stride __IA, const DSPSplitComplex *__C, vDSP_Stride __IC, vDSP_Length __Log2N, FFTDirection __Direction)
 {
-	if (verbose) puts("STUB: fft_zrop called");
-	return NULL;
+	vDSP_fft_zrop(__Setup, __A, __IA, __C, __IC, __Log2N, __Direction);
 }
 
 /*  vDSP_fft_zropD - the vDSP_fft_zropD is still a stub.  Stub, like its counterpart; forward to it once implemented. */
@@ -397,11 +396,10 @@ void* fft_zropD(void)
 	return NULL;
 }
 
-/*  vDSP_fft_zropt - the vDSP_fft_zropt is still a stub.  Stub, like its counterpart; forward to it once implemented. */
-void* fft_zropt(void)
+/**  32-bit-era name of vDSP_fft_zropt(); see Apple's vecLib/vDSP_translate.h. */
+void fft_zropt(FFTSetup __Setup, const DSPSplitComplex *__A, vDSP_Stride __IA, const DSPSplitComplex *__C, vDSP_Stride __IC, const DSPSplitComplex *__Buffer, vDSP_Length __Log2N, FFTDirection __Direction)
 {
-	if (verbose) puts("STUB: fft_zropt called");
-	return NULL;
+	vDSP_fft_zropt(__Setup, __A, __IA, __C, __IC, __Buffer, __Log2N, __Direction);
 }
 
 /*  vDSP_fft_zroptD - the vDSP_fft_zroptD is still a stub.  Stub, like its counterpart; forward to it once implemented. */
@@ -834,18 +832,16 @@ void* zvaddD(void)
 	return NULL;
 }
 
-/*  vDSP_zvcma - the vDSP_zvcma is still a stub.  Stub, like its counterpart; forward to it once implemented. */
-void* zvcma(void)
+/**  32-bit-era name of vDSP_zvcma(); see Apple's vecLib/vDSP_translate.h. */
+void zvcma(const DSPSplitComplex *__A, vDSP_Stride __IA, const DSPSplitComplex *__B, vDSP_Stride __IB, const DSPSplitComplex *__C, vDSP_Stride __IC, const DSPSplitComplex *__D, vDSP_Stride __ID, vDSP_Length __N)
 {
-	if (verbose) puts("STUB: zvcma called");
-	return NULL;
+	vDSP_zvcma(__A, __IA, __B, __IB, __C, __IC, __D, __ID, __N);
 }
 
-/*  vDSP_zvcmaD - the vDSP_zvcmaD is still a stub.  Stub, like its counterpart; forward to it once implemented. */
-void* zvcmaD(void)
+/**  32-bit-era name of vDSP_zvcmaD(); see Apple's vecLib/vDSP_translate.h. */
+void zvcmaD(const DSPDoubleSplitComplex *__A, vDSP_Stride __IA, const DSPDoubleSplitComplex *__B, vDSP_Stride __IB, const DSPDoubleSplitComplex *__C, vDSP_Stride __IC, const DSPDoubleSplitComplex *__D, vDSP_Stride __ID, vDSP_Length __N)
 {
-	if (verbose) puts("STUB: zvcmaD called");
-	return NULL;
+	vDSP_zvcmaD(__A, __IA, __B, __IB, __C, __IC, __D, __ID, __N);
 }
 
 /**  32-bit-era name of vDSP_zvmul(); see Apple's vecLib/vDSP_translate.h. */

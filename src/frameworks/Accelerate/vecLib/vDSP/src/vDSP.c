@@ -661,21 +661,9 @@ void* vDSP_fft_zriptD(void)
     return NULL;
 }
 
-void* vDSP_fft_zrop(void)
-{
-    if (verbose) puts("STUB: vDSP_fft_zrop called");
-    return NULL;
-}
-
 void* vDSP_fft_zropD(void)
 {
     if (verbose) puts("STUB: vDSP_fft_zropD called");
-    return NULL;
-}
-
-void* vDSP_fft_zropt(void)
-{
-    if (verbose) puts("STUB: vDSP_fft_zropt called");
     return NULL;
 }
 
@@ -1051,30 +1039,6 @@ void* vDSP_nzcrosD(void)
     return NULL;
 }
 
-void* vDSP_polar(void)
-{
-    if (verbose) puts("STUB: vDSP_polar called");
-    return NULL;
-}
-
-void* vDSP_polarD(void)
-{
-    if (verbose) puts("STUB: vDSP_polarD called");
-    return NULL;
-}
-
-void* vDSP_rect(void)
-{
-    if (verbose) puts("STUB: vDSP_rect called");
-    return NULL;
-}
-
-void* vDSP_rectD(void)
-{
-    if (verbose) puts("STUB: vDSP_rectD called");
-    return NULL;
-}
-
 /*
 void* vDSP_rmsqv(void)
 {
@@ -1266,18 +1230,6 @@ void* vDSP_vasbm(void)
 void* vDSP_vasbmD(void)
 {
     if (verbose) puts("STUB: vDSP_vasbmD called");
-    return NULL;
-}
-
-void* vDSP_vasm(void)
-{
-    if (verbose) puts("STUB: vDSP_vasm called");
-    return NULL;
-}
-
-void* vDSP_vasmD(void)
-{
-    if (verbose) puts("STUB: vDSP_vasmD called");
     return NULL;
 }
 
@@ -1795,18 +1747,6 @@ void* vDSP_vmaxD(void)
 }
 */
 
-void* vDSP_vmaxmg(void)
-{
-    if (verbose) puts("STUB: vDSP_vmaxmg called");
-    return NULL;
-}
-
-void* vDSP_vmaxmgD(void)
-{
-    if (verbose) puts("STUB: vDSP_vmaxmgD called");
-    return NULL;
-}
-
 /*
 void* vDSP_vmin(void)
 {
@@ -2222,18 +2162,6 @@ void* vDSP_vsmfix24(void)
 void* vDSP_vsmfixu24(void)
 {
     if (verbose) puts("STUB: vDSP_vsmfixu24 called");
-    return NULL;
-}
-
-void* vDSP_vsmsa(void)
-{
-    if (verbose) puts("STUB: vDSP_vsmsa called");
-    return NULL;
-}
-
-void* vDSP_vsmsaD(void)
-{
-    if (verbose) puts("STUB: vDSP_vsmsaD called");
     return NULL;
 }
 
@@ -2712,18 +2640,6 @@ void* vDSP_zvadd(void)
 void* vDSP_zvaddD(void)
 {
     if (verbose) puts("STUB: vDSP_zvaddD called");
-    return NULL;
-}
-
-void* vDSP_zvcma(void)
-{
-    if (verbose) puts("STUB: vDSP_zvcma called");
-    return NULL;
-}
-
-void* vDSP_zvcmaD(void)
-{
-    if (verbose) puts("STUB: vDSP_zvcmaD called");
     return NULL;
 }
 
