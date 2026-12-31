@@ -198,6 +198,30 @@ OSStatus AudioHardwareImpl::getPropertyData(const AudioObjectPropertyAddress* in
 			*ioDataSize = sizeof(AudioStreamBasicDescription);
 			return kAudioHardwareNoError;
 		}
+		case kAudioDevicePropertyStreamFormats: // AudioStreamBasicDescription[]
+		{
+			if (m_myId == kAudioObjectSystemObject)
+				return kAudioHardwareUnknownPropertyError;
+			// The format of the device at each of the sample rates it offers, and the current one in any case.
+			std::vector<Float64> rates = availableSampleRates();
+			if (std::find(rates.begin(), rates.end(), m_asbd.mSampleRate) == rates.end())
+				rates.insert(std::lower_bound(rates.begin(), rates.end(), m_asbd.mSampleRate), m_asbd.mSampleRate);
+			if (!outData)
+			{
+				*ioDataSize = UInt32(rates.size() * sizeof(AudioStreamBasicDescription));
+				return kAudioHardwareNoError;
+			}
+			// Fewer formats than there are is not an error, the caller gets what fits.
+			const UInt32 fit = std::min<UInt32>(UInt32(rates.size()), *ioDataSize / sizeof(AudioStreamBasicDescription));
+			AudioStreamBasicDescription* formats = static_cast<AudioStreamBasicDescription*>(outData);
+			for (UInt32 i = 0; i < fit; i++)
+			{
+				formats[i] = m_asbd;
+				formats[i].mSampleRate = rates[i];
+			}
+			*ioDataSize = fit * sizeof(AudioStreamBasicDescription);
+			return kAudioHardwareNoError;
+		}
 		case kAudioDevicePropertyBufferFrameSize:
 		{
 			if (!m_asbd.mBytesPerFrame)
